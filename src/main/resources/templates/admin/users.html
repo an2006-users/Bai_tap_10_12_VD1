@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title>Quản lý user</title>
+</head>
+<body>
+<main layout:fragment="content" class="container">
+    <h1>Danh sách user (chỉ ADMIN)</h1>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Avatar</th><th>Username</th><th>Email</th><th>Họ tên</th><th>Quyền</th><th>Trạng thái</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}">1</td>
+                <td><img class="avatar" th:src="@{${u.images != null ? u.images : '/images/avatar-default.svg'}}" alt=""></td>
+                <td th:text="${u.username}">user</td>
+                <td th:text="${u.email}">email</td>
+                <td th:text="${u.fullName}">name</td>
+                <td th:text="${u.roleName}">ROLE_USER</td>
+                <td th:text="${u.enabled} ? 'Hoạt động' : 'Bị khoá'">Hoạt động</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
